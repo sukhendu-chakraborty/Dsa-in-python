@@ -1,4 +1,4 @@
 class Solution:
     def containsDuplicate(self, nums: List[int]) -> bool:
-        return len(set(nums))<len(nums)
-        
+        return True if(len(nums)>len(list(set(nums)))) else False 
+       
