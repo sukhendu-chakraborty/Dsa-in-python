@@ -1,23 +1,16 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        if len(s)!= len(t):
+        if len(s)!=len(t):
             return False
-        f= {}
-        for ch in s:
-            if ch not in f:
-                f[ch]=1
-            else:
-                f[ch]+=1
-        for i in t:
-            if i not in f:
-                return False
-            else:
-                f[i]-=1
-        for i  in f.values():
-            if i!=0:
-                return False
-
-        return True
+        f = {}
+        g ={}
+        for i in s:
+            f[i]=f.get(i,0)+1
+        for j in t:
+            g[j]=g.get(j,0)+1
+        return f == g
+        
+        
 
 
 
