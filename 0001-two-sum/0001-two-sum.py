@@ -1,10 +1,12 @@
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
+        f ={}
         for l in range (len(nums)):
-            for r in range (l+1,len(nums)):
                 rem = target - nums[l]
-                if rem == nums[r]:
-                    return [l,r]
+                if rem in f:
+                    return [f[rem],l]
+                f[nums[l]]=l
+                
 
 
 
